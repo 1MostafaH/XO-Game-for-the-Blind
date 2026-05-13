@@ -1,0 +1,2 @@
+Built an accessible XO (tic‑tac‑toe) web app using HTML/CSS/JS with full keyboard support, ARIA labels, and live screen‑reader updates.
+Added voice feedback on hover/focus with the Web Speech API to guide blind users through every UI element.

@@ -1,0 +1,189 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Space+Grotesk:wght@400;600&display=swap");
+
+:root {
+  --bg-cream: #f6efe1;
+  --bg-sand: #f2d7b1;
+  --bg-teal: #1f6f68;
+  --bg-ink: #1d1c1a;
+  --panel: rgba(255, 255, 255, 0.88);
+  --accent: #0f5d57;
+  --accent-strong: #0a3f3b;
+  --focus: #ff7a18;
+  --shadow: rgba(15, 35, 32, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  color: var(--bg-ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #ffffff, transparent 70%),
+    radial-gradient(900px 600px at 120% 10%, rgba(31, 111, 104, 0.35), transparent 65%),
+    linear-gradient(160deg, var(--bg-cream), var(--bg-sand));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 20px 40px;
+}
+
+.page {
+  width: min(900px, 100%);
+  display: grid;
+  gap: 24px;
+}
+
+.hero {
+  text-align: left;
+}
+
+.hero h1 {
+  font-family: "Fraunces", "Georgia", serif;
+  font-size: clamp(2.1rem, 3vw, 3rem);
+  margin: 0 0 10px;
+  letter-spacing: 0.02em;
+}
+
+.lead {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 600px;
+}
+
+.panel {
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+  border-radius: 24px;
+  padding: 24px clamp(20px, 4vw, 36px) 30px;
+  box-shadow: 0 18px 40px var(--shadow);
+  display: grid;
+  gap: 20px;
+  animation: float-in 650ms ease;
+}
+
+.status {
+  font-size: 1.05rem;
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(72px, 1fr));
+  gap: 12px;
+  width: min(92vw, 420px);
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+.cell {
+  border: 2px solid rgba(15, 93, 87, 0.2);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  font-family: "Fraunces", "Georgia", serif;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  color: var(--bg-ink);
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.cell:hover {
+  transform: translateY(-2px);
+  border-color: rgba(15, 93, 87, 0.4);
+  box-shadow: 0 8px 16px rgba(15, 35, 32, 0.15);
+}
+
+.cell:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(255, 122, 24, 0.25);
+}
+
+.cell:disabled {
+  cursor: default;
+  opacity: 0.7;
+  box-shadow: none;
+  transform: none;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+}
+
+.reset {
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  font-size: 1rem;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.reset:hover {
+  background: var(--accent-strong);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(15, 35, 32, 0.2);
+}
+
+.reset:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.footer {
+  font-size: 0.95rem;
+  color: rgba(29, 28, 26, 0.8);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 620px) {
+  .page {
+    gap: 18px;
+  }
+
+  .panel {
+    border-radius: 18px;
+    padding: 20px 18px 24px;
+  }
+
+  .status {
+    font-size: 1rem;
+  }
+}

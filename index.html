@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XO Game - Accessible</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <h1 data-speak="XO game heading">XO Game</h1>
+        <p id="controls-help" class="lead" data-speak="Instructions. Use arrow keys to move. Press Enter or Space to place a mark. Press R to reset. Hover or focus any item to hear its label.">
+          Use arrow keys to move between cells. Press Enter or Space to place your mark.
+          Press R to reset. Hover or focus any item to hear its label.
+        </p>
+      </header>
+
+      <section class="panel" aria-labelledby="game-title">
+        <h2 id="game-title" class="sr-only">Game board</h2>
+        <div id="status" class="status" role="status" aria-live="polite" aria-atomic="true">
+          X's turn. Use arrow keys to move and Enter or Space to place.
+        </div>
+
+        <div class="board" role="grid" aria-describedby="controls-help" data-speak="Game board">
+          <button class="cell" type="button" data-index="0" data-row="0" data-col="0" aria-label="Row 1 Column 1, empty"></button>
+          <button class="cell" type="button" data-index="1" data-row="0" data-col="1" aria-label="Row 1 Column 2, empty"></button>
+          <button class="cell" type="button" data-index="2" data-row="0" data-col="2" aria-label="Row 1 Column 3, empty"></button>
+          <button class="cell" type="button" data-index="3" data-row="1" data-col="0" aria-label="Row 2 Column 1, empty"></button>
+          <button class="cell" type="button" data-index="4" data-row="1" data-col="1" aria-label="Row 2 Column 2, empty"></button>
+          <button class="cell" type="button" data-index="5" data-row="1" data-col="2" aria-label="Row 2 Column 3, empty"></button>
+          <button class="cell" type="button" data-index="6" data-row="2" data-col="0" aria-label="Row 3 Column 1, empty"></button>
+          <button class="cell" type="button" data-index="7" data-row="2" data-col="1" aria-label="Row 3 Column 2, empty"></button>
+          <button class="cell" type="button" data-index="8" data-row="2" data-col="2" aria-label="Row 3 Column 3, empty"></button>
+        </div>
+
+        <div class="actions">
+          <button id="reset" class="reset" type="button" aria-label="Reset game">Reset</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Designed for keyboard and screen reader play.</p>
+      </footer>
+    </main>
+  </body>
+</html>
